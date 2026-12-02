@@ -61,6 +61,14 @@ YouTube downloader and subscription manager.
 - Access at: `http://localhost:8945`
 - Downloads saved to: `./pinchflat/downloads`
 
+### 🏟️ Live Sports
+**Port:** 7000  
+Stremio addon (Nuvio Live Sports) with live fixtures, replays and 24/7 channels.
+- Configure at: `http://sports.gadol.lan/configure`, then install the manifest link it gives in the Stremio app
+- Use the Stremio app, not web.stremio.com: the HTTPS web player blocks the HTTP streams
+- Devices that do not use Pi-hole for DNS install from `http://192.168.1.200:7000/manifest.json`
+- Stateless: sports and team choices are encoded in the install URL
+
 ### 🐳 Dockhand
 **Port:** 3001  
 Docker container management UI for monitoring and managing containers.
@@ -235,6 +243,9 @@ UPTIME_KUMA_PASSWORD=your_secure_password
 # Config Manager login (user gadol); single-quote it if it contains "$"
 CONFIGMNG_PASSWORD=your_secure_password
 CONFIGMNG_SESSION_SECRET=
+
+# Live Sports: signs HLS redirects, generate with `openssl rand -hex 32`
+LIVE_SPORTS_APP_SECRET=
 ```
 
 ### Required Variables:
@@ -253,6 +264,7 @@ CONFIGMNG_SESSION_SECRET=
 - `GHCR_USERNAME`, `GHCR_TOKEN`: GitHub username and a PAT with `read:packages` scope, used by WUD to avoid ghcr rate limiting
 - `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`: Telegram notification settings for WUD and Uptime Kuma. The token comes from @BotFather. For the chat id, send the bot any message first (a bot cannot message a user who never started it), then read it from `curl -s "https://api.telegram.org/bot$TOKEN/getUpdates" | jq '.result[-1].message.chat.id'`. An empty `result` means the bot has not received a message yet.
 - `CONFIGMNG_SESSION_SECRET`: Keeps Config Manager logins across restarts (`openssl rand -hex 32`). If unset, a random one is made on each start
+- `LIVE_SPORTS_APP_SECRET`: Signs Live Sports HLS byte-range redirects (`openssl rand -hex 32`). If unset, those redirects answer 503; the default direct segment mode still plays
 
 Note: every service reads `TZ` from `.env`. Images without timezone data (nginx:alpine, the cutter images) ignore it and stay on UTC. Glances also mounts the host's `/etc/localtime`.
 
@@ -389,6 +401,7 @@ docker compose logs -f dozzle
 | Homarr | http://home.gadol.lan | http://localhost:7575 | Dashboard |
 | Pi-hole | http://pihole.gadol.lan | http://localhost:8053/admin | Ad blocker |
 | Pinchflat | http://pinchflat.gadol.lan | http://localhost:8945 | YouTube downloader |
+| Live Sports | http://sports.gadol.lan | http://localhost:7000 | Stremio sports addon |
 | Dockhand | http://dockhand.gadol.lan | http://localhost:3001 | Docker management |
 | Stirling PDF | http://pdf.gadol.lan | http://localhost:8090 | PDF tools |
 | WUD | http://wud.gadol.lan | http://localhost:3033 | Image update checker + auto-updater |

@@ -78,6 +78,13 @@ http://pinchflat.gadol.lan {
 	reverse_proxy 192.168.1.200:8945
 }
 
+# Live Sports Stremio addon. It builds stream URLs from the Host it receives,
+# so Host stays sports.gadol.lan (Caddy's default).
+http://sports.gadol.lan {
+	import access_log
+	reverse_proxy 192.168.1.200:7000
+}
+
 http://dockhand.gadol.lan {
 	import access_log
 	reverse_proxy 192.168.1.200:3001

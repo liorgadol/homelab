@@ -227,6 +227,26 @@ services:
     environment:
       - TZ=${TZ}
 
+  # Live Sports - Stremio addon (Nuvio Live Sports): live fixtures, replays and
+  # 24/7 channels. Settings live in the install URL made on /configure, so no
+  # volume. Install in the Stremio app (not web.stremio.com: HTTPS page blocks
+  # these HTTP streams) from http://sports.gadol.lan/manifest.json.
+  live-sports:
+    image: ghcr.io/rajhodedara/live-sport-plugin:latest
+    container_name: live-sports
+    restart: unless-stopped
+    labels:
+      - "kuma.live-sports.docker.name=Live Sports"
+      - "kuma.live-sports.docker.docker_container=live-sports"
+      - "kuma.live-sports-web.http.name=Live Sports web"
+      - "kuma.live-sports-web.http.url=http://192.168.1.200:7000/manifest.json"
+    ports:
+      - "7000:7000"
+    environment:
+      - TZ=${TZ}
+      # Signs HLS byte-range redirects; without it production mode answers 503 for them
+      - APP_SECRET=${LIVE_SPORTS_APP_SECRET:-}
+
   # Dockhand - Docker Management UI
   dockhand:
     image: fnsys/dockhand:latest
