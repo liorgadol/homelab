@@ -391,7 +391,7 @@ services:
 
   # Glances - System monitoring dashboard
   glances:
-    image: nicolargo/glances:latest
+    image: nicolargo/glances:4.5.10
     container_name: glances
     labels:
       - "kuma.glances.docker.name=Glances"
@@ -406,7 +406,7 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - /etc/localtime:/etc/localtime:ro
     healthcheck:
-      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:61208/api/5/core', timeout=3)"]
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:61208/api/4/status', timeout=3)"]
       interval: 30s
       timeout: 5s
       retries: 3
