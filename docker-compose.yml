@@ -394,6 +394,9 @@ services:
     image: nicolargo/glances:4.5.10
     container_name: glances
     labels:
+      # Pinned to 4.x: Homarr's Glances integration calls /api/4/*, which
+      # Glances 5 removed. Keep WUD's auto-update on 4.x patch releases.
+      - 'wud.tag.include=^4\.\d+\.\d+$$'
       - "kuma.glances.docker.name=Glances"
       - "kuma.glances.docker.docker_container=glances"
       - "kuma.glances-web.http.name=Glances web"
